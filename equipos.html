@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipos - FutbolShop</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/equipos.css">
+</head>
+<body>
+    <!-- Fondo animado -->
+    <div class="background"></div>
+    <div class="mesh-gradient"></div>
+
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <span class="logo-icon">⚽</span>
+            <span class="logo-text"><span class="logo-futbol">Futbol</span><span class="logo-shop">Shop</span></span>
+        </div>
+
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="equipos.html" class="nav-link active">Equipos</a></li>
+            <li><a href="ofertas.html" class="nav-link">Ofertas</a></li>
+            <li><a href="contacto.html" class="nav-link">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenedor principal -->
+    <div class="equipos-container">
+        <!-- Header -->
+        <div class="equipos-header">
+            <h1 class="page-title">Nuestros <span class="title-highlight">Equipos</span></h1>
+            <p class="page-subtitle">Explora nuestra colección exclusiva de camisetas de los mejores equipos del mundo</p>
+            
+            <!-- Filtros -->
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-globe"></i> Todos
+                </button>
+                <button class="filter-btn" data-filter="españa">
+                    <i class="fas fa-flag"></i> España
+                </button>
+                <button class="filter-btn" data-filter="europa">
+                    <i class="fas fa-trophy"></i> Europa
+                </button>
+                <button class="filter-btn" data-filter="premier">
+                    <i class="fas fa-crown"></i> Premier
+                </button>
+            </div>
+        </div>
+
+        <!-- Grid de equipos -->
+        <div class="teams-grid" id="teamsGrid">
+            <!-- Las tarjetas se generarán con JavaScript -->
+        </div>
+    </div>
+
+    <!-- Modal de producto -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalImg" src="" alt="Camiseta">
+                </div>
+                
+                <div class="modal-info">
+                    <h2 id="modalTitle">Nombre del Equipo</h2>
+                    <p id="modalDesc">Descripción de la camiseta</p>
+                    
+                    <div class="modal-price">
+                        <span class="current-price">€89.99</span>
+                        <span class="old-price">€119.99</span>
+                        <span class="discount">-25%</span>
+                    </div>
+
+                    <div class="modal-sizes">
+                        <label>Selecciona tu talla:</label>
+                        <div class="size-options">
+                            <button class="size-option" data-size="S">S</button>
+                            <button class="size-option active" data-size="M">M</button>
+                            <button class="size-option" data-size="L">L</button>
+                            <button class="size-option" data-size="XL">XL</button>
+                            <button class="size-option" data-size="XXL">XXL</button>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button class="btn-add-cart" onclick="addToCartFromModal()">
+                            <i class="fas fa-shopping-cart"></i>
+                            Agregar al Carrito
+                        </button>
+                        <button class="btn-wishlist" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="modal-features">
+                        <div class="feature">
+                            <i class="fas fa-truck"></i>
+                            <span>Envío gratis</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Garantía oficial</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-undo"></i>
+                            <span>30 días devolución</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/equipos.js"></script>
+</body>
+</html>
